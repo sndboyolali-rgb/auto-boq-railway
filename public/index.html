@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto-BOQ Railway</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 40px; background: #f8f9fa; }
+    h1 { color: #333; }
+    input, textarea, button { margin: 10px 0; padding: 8px; width: 100%; }
+    button { background: #007bff; color: white; border: none; cursor: pointer; }
+    button:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+  <h1>Auto-BOQ Railway (Puppeteer)</h1>
+  <p>Masukkan URL dan data JSON untuk auto input form target.</p>
+  <form id="form">
+    <input type="text" id="url" placeholder="URL target (contoh: https://example.com/form)" required />
+    <textarea id="data" rows="6" placeholder='{"#input1": "value1", "#input2": "value2"}'></textarea>
+    <button type="submit">Jalankan Otomasi</button>
+  </form>
+  <pre id="output"></pre>
+
+  <script>
+    const form = document.getElementById('form');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/run', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          url: document.getElementById('url').value,
+          data: JSON.parse(document.getElementById('data').value)
+        })
+      });
+      const result = await res.json();
+      document.getElementById('output').textContent = JSON.stringify(result, null, 2);
+    });
+  </script>
+</body>
+</html>
